@@ -1,0 +1,41 @@
+[project]
+name = "nlp1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = "==3.13"
+dependencies = [
+    "accelerate>=1.13.0",
+    "bert-score>=0.3.13",
+    "datasets<=4.8.4",
+    "matplotlib>=3.10.8",
+    "nltk>=3.9.4",
+    "numpy>=2.4.3",
+    "pandas>=3.0.1",
+    "scikit-learn>=1.8.0",
+    "sentence-transformers>=5.3.0",
+    "sentencepiece>=0.2.1",
+    "torch==2.10",
+    "torchvision==0.25.0",
+    "tqdm>=4.67.3",
+    "transformers>=5.3.0",
+    "wandb>=0.25.1",
+]
+
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+  { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
